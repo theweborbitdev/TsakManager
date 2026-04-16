@@ -1,5 +1,22 @@
 import 'bootstrap-icons/font/bootstrap-icons.css';
-export default function ShowTask( { tasksList, setTasksList } ) {
+export default function ShowTask( { tasksList, setTasksList, task, setTask } ) {
+
+  const handleEdit = (id) =>{
+    const selectedTask = tasksList.find((todo) => todo.id === id);
+    if (selectedTask) {
+      setTask(selectedTask);
+    }
+  };
+
+  const handleDelete = (id) => {
+    const updatedTaskList = tasksList.filter( todo => todo.id !== id)
+    setTasksList(updatedTaskList);
+
+    if (task.id === id) {
+      setTask({ name: '' });
+    }
+
+  };
   
   return (
     <div className="container">
@@ -12,15 +29,15 @@ export default function ShowTask( { tasksList, setTasksList } ) {
           <button className="clear-btn" onClick={() =>setTasksList([])}>Clear All</button>
         </div>
         <ul className="tasks-list">
-          {tasksList.map((task)=>(
-            <li key={task.id} className="task-item">
+          {tasksList.map((todo)=>(
+            <li key={todo.id} className="task-item">
               <div className="task-content">
-                <span className="task-text">{task.text}</span>
-                <span className="task-date">{task.time}</span>
+                <span className="task-name">{todo.name}</span>
+                <span className="task-date">{todo.time}</span>
               </div>
               <div className="task-actions">
-                <i className="bi bi-pencil"></i>
-                <i className="bi bi-trash"></i>
+                <i onClick={()=> handleEdit(todo.id)} className="bi bi-pencil"></i>
+                <i onClick={()=> handleDelete(todo.id)} className="bi bi-trash" ></i>
               </div>
             </li>
           ))}
