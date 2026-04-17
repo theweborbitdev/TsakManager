@@ -13,7 +13,7 @@ export default function ShowTask( { tasksList, setTasksList, task, setTask } ) {
     setTasksList(updatedTaskList);
 
     if (task.id === id) {
-      setTask({ name: '' });
+      setTask({ text: '' });
     }
 
   };
@@ -32,7 +32,7 @@ export default function ShowTask( { tasksList, setTasksList, task, setTask } ) {
           {tasksList.map((todo)=>(
             <li key={todo.id} className="task-item">
               <div className="task-content">
-                <span className="task-name">{todo.name}</span>
+                <span className="task-name">{todo.text}</span>
                 <span className="task-date">{todo.time}</span>
               </div>
               <div className="task-actions">
