@@ -6,10 +6,23 @@ export default function AddTask({ tasksList, setTasksList, task, setTask }) {
     }
 
     const date = new Date();
+    const formattedTime = `${date.toLocaleTimeString()} ${date.toLocaleDateString()}`;
+
+    if (task.id) {
+      const updatedTaskList = tasksList.map((todo) =>
+        todo.id === task.id
+          ? { ...todo, text: task.text.trim(), time: formattedTime }
+          : todo
+      );
+      setTasksList(updatedTaskList);
+      setTask({ text: '' });
+      return;
+    }
+
     const newTask = {
       id: date.getTime(),
       text: task.text.trim(),
-      time: `${date.toLocaleTimeString()} ${date.toLocaleDateString()}`
+      time: formattedTime
     };
     setTasksList([...tasksList, newTask]);
     setTask({ text: '' });
@@ -32,7 +45,7 @@ export default function AddTask({ tasksList, setTasksList, task, setTask }) {
             autoComplete="off"
             maxLength={25}
           />
-          <button type="submit">Add Task</button>
+          <button type="submit">{task.id ? 'Update Task' : 'Add Task'}</button>
         </form>
       </section>
     </div>

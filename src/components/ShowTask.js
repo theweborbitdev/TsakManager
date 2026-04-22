@@ -17,6 +17,11 @@ export default function ShowTask( { tasksList, setTasksList, task, setTask } ) {
     }
 
   };
+
+  const handleClearAll = () => {
+    setTasksList([]);
+    setTask({ text: '' });
+  };
   
   return (
     <div className="container">
@@ -26,7 +31,7 @@ export default function ShowTask( { tasksList, setTasksList, task, setTask } ) {
             <span className="tasks-header-title">Tasks</span>
             <span className="task-count">{tasksList.length}</span>
           </div>
-          <button className="clear-btn" onClick={() =>setTasksList([])}>Clear All</button>
+          <button className="clear-btn" onClick={handleClearAll}>Clear All</button>
         </div>
         <ul className="tasks-list">
           {tasksList.map((todo)=>(
